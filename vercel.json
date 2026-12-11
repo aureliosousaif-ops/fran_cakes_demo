@@ -1,5 +1,3 @@
 {
-  "rewrites": [
-    { "source": "/((?!static/).*)", "destination": "/index.html" }
-  ]
+  "framework": "nextjs"
 }

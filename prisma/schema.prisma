@@ -1,0 +1,136 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENT
+  STAFF
+  MANAGER
+  OWNER
+  DEVELOPER
+}
+
+enum OrderStatus {
+  RECEIVED
+  AWAITING_PAYMENT
+  AWAITING_QUOTE
+  CONFIRMED
+  IN_PRODUCTION
+  READY
+  OUT_FOR_DELIVERY
+  COMPLETED
+  CANCELED
+}
+
+enum DeliveryMode {
+  PICKUP
+  DELIVERY
+}
+
+enum PaymentMethod {
+  PIX
+  CARD
+  CASH
+  QUOTE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      Role     @default(CLIENT)
+  phone     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  customer  Customer?
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  userId    String?  @unique
+  user      User?    @relation(fields: [userId], references: [id])
+  name      String
+  email     String   @unique
+  phone     String?
+  address   String?
+  city      String?
+  state     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  isActive  Boolean   @default(true)
+  position  Int       @default(0)
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model Product {
+  id              String      @id @default(cuid())
+  name            String
+  slug            String      @unique
+  categoryId      String?
+  category        Category?   @relation(fields: [categoryId], references: [id])
+  description     String?
+  shortDescription String?
+  price           Decimal     @db.Decimal(10, 2)
+  imageUrl        String?
+  isAvailable     Boolean     @default(true)
+  isFeatured      Boolean     @default(false)
+  leadTimeDays    Int         @default(2)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  orderItems      OrderItem[]
+}
+
+model Order {
+  id           String        @id @default(cuid())
+  number       String        @unique
+  customerId   String?
+  customer     Customer?     @relation(fields: [customerId], references: [id])
+  customerName String
+  email        String
+  phone        String
+  status       OrderStatus   @default(RECEIVED)
+  deliveryMode DeliveryMode  @default(PICKUP)
+  address      String?
+  city         String?
+  state        String?
+  desiredDate  DateTime?
+  notes        String?
+  paymentMethod PaymentMethod @default(PIX)
+  subtotal     Decimal       @db.Decimal(12, 2) @default(0)
+  discount     Decimal       @db.Decimal(12, 2) @default(0)
+  deliveryFee  Decimal       @db.Decimal(12, 2) @default(0)
+  total        Decimal       @db.Decimal(12, 2) @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  items        OrderItem[]
+}
+
+model OrderItem {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String?
+  product      Product? @relation(fields: [productId], references: [id])
+  productName  String
+  quantity     Int      @default(1)
+  unitPrice    Decimal  @db.Decimal(12, 2)
+  lineTotal    Decimal  @db.Decimal(12, 2)
+  optionsJson  String?  // JSON string of customization options
+  customText   String?
+  notes        String?
+  createdAt    DateTime @default(now())
+}
