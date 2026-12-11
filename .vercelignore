@@ -1,48 +1,4 @@
-# Pastas pesadas de demo/imagens (não usadas em runtime)
-imagens_fran
-imagens_loja
-
-# Docs e deploy
-docs
-deploy
-
-# Arquivos de desenvolvimento
 .git
 .gitignore
-.env
-.env.*
-!.env.example
-.venv
-venv
-__pycache__
-*.pyc
-*.pyo
-.pytest_cache
 node_modules
-
-# Banco/arquivos locais
-db.sqlite3
-db.sqlite3-journal
-media
-staticfiles
-logs
-backups
-
-# Scripts e arquivos auxiliares não necessários em produção
-_test_server.py
-_search_images.py
-_size_check.py
-seed_demo.py
-INSTRUCOES_DEMO.md
-RELATORIO_DEMO.md
-README_DEMO.md
-README.md
-README.md.bak
-test_output.txt
-
-# Arquivos de node/npm se houver build local (opcional)
-package-lock.json
-package.json
-tailwind.config.js
-postcss.config.js
-static/src
+.DS_Store
