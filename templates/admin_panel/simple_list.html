@@ -1,0 +1,51 @@
+{% extends "admin_panel/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div><p class="eyebrow">Painel</p><h1 class="mt-2 text-4xl">{{ title }}</h1></div>
+  <a class="btn-primary" href="{% url urls.create %}">+ Novo registro</a>
+</div>
+
+{% if note %}<p class="mt-4 text-sm text-muted">{{ note }}</p>{% endif %}
+
+{% if has_search %}
+<form method="get" class="mt-6 flex gap-2">
+  <input type="search" name="q" value="{{ query }}" placeholder="Buscar..." aria-label="Buscar"
+         class="w-full max-w-sm rounded-xl border border-brand-line bg-white px-4 py-2.5 text-sm">
+  <button class="btn-outline" type="submit">Buscar</button>
+</form>
+{% endif %}
+
+<div class="painel-card mt-6 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr>{% for header in headers %}<th>{{ header }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+      {% for row in page %}
+      <tr>
+        {% for value in row.values %}<td>{{ value }}</td>{% endfor %}
+        <td class="whitespace-nowrap text-right">
+          <a class="text-brand-rose hover:underline" href="{% url urls.update row.pk %}">Editar</a>
+          {% if not singleton %}
+          <form class="mt-1" method="post" action="{% url urls.delete row.pk %}" data-confirm="Excluir este registro?">
+            {% csrf_token %}<button class="text-xs text-muted hover:text-brand-accent" type="submit">Excluir</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="{{ headers|length|add:1 }}" class="py-8 text-center text-muted">Nenhum registro encontrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if page.has_other_pages %}
+<nav class="mt-5 flex justify-center gap-3 text-sm" aria-label="Paginação">
+  {% if page.has_previous %}<a class="text-brand-rose" href="?q={{ query }}&pagina={{ page.previous_page_number }}">← Anterior</a>{% endif %}
+  <span class="text-muted">Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="text-brand-rose" href="?q={{ query }}&pagina={{ page.next_page_number }}">Próxima →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

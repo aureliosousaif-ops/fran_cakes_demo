@@ -1,0 +1,4 @@
+-r requirements.txt
+
+# Qualidade (fases seguintes)
+ruff>=0.8,<1.0

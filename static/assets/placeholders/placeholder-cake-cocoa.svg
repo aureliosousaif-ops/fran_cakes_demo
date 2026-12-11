@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Espaço reservado para fotografia de bolo de chocolate">
+  <!-- PLACEHOLDER PROVISÓRIO — substituir pela fotografia real da marca. Ver docs/ASSETS.md -->
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EFEA"/>
+      <stop offset="100%" stop-color="#604038" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="cake2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8E6657" stop-opacity=".65"/>
+      <stop offset="100%" stop-color="#604038" stop-opacity=".8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg2)"/>
+  <circle cx="200" cy="180" r="200" fill="#FFF9F5" fill-opacity=".4"/>
+  <circle cx="1020" cy="740" r="260" fill="#604038" fill-opacity=".06"/>
+  <g fill="none" stroke="#604038" stroke-opacity=".55" stroke-width="3">
+    <path d="M400 600h400l-24 140H424L400 600Z" fill="url(#cake2)"/>
+    <path d="M400 600c32 24 66 24 100 0 32 24 68 24 100 0 32 24 68 24 100 0 32 24 66 24 100 0" fill="#F8E8E7" fill-opacity=".7"/>
+    <path d="M470 600V492c0-22 18-38 40-38h180c22 0 40 16 40 38v108"/>
+    <path d="M600 454v-40" stroke-linecap="round"/>
+  </g>
+  <circle cx="600" cy="404" r="9" fill="#E85B9B" fill-opacity=".6"/>
+  <text x="600" y="795" text-anchor="middle" fill="#604038" fill-opacity=".75"
+        font-family="'DM Sans', Arial, sans-serif" font-size="30" letter-spacing="8">FOTO DO BOLO</text>
+  <text x="600" y="835" text-anchor="middle" fill="#604038" fill-opacity=".45"
+        font-family="'DM Sans', Arial, sans-serif" font-size="18" letter-spacing="2">Substitua pela fotografia real da marca</text>
+</svg>

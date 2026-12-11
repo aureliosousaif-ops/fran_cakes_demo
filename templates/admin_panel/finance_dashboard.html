@@ -1,0 +1,110 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}Financeiro{% endblock %}
+
+{% block extra_head %}
+<script src="{% static 'vendor/chart.umd.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div><p class="eyebrow">Controladoria</p><h1 class="mt-2 text-4xl">Financeiro</h1>
+  <p class="mt-2 text-sm text-muted">{{ report.label }} · valores reais do banco</p></div>
+  <form method="get" class="flex flex-wrap items-end gap-2">
+    <label class="text-xs text-muted">De<input type="date" name="de" class="ml-2 rounded-lg border border-brand-line bg-white px-3 py-2 text-sm" value="{{ request.GET.de }}"></label>
+    <label class="text-xs text-muted">Até<input type="date" name="ate" class="ml-2 rounded-lg border border-brand-line bg-white px-3 py-2 text-sm" value="{{ request.GET.ate }}"></label>
+    <button class="btn-primary !min-h-0 !px-5 !py-2 text-xs" type="submit">Filtrar</button>
+  </form>
+</div>
+
+<div class="mt-6 flex flex-wrap gap-2">
+  <a class="btn-outline" href="{% url 'admin_panel:finance_expenses' %}">Despesas</a>
+  <a class="btn-outline" href="{% url 'admin_panel:finance_incomes' %}">Outras entradas</a>
+  <a class="btn-outline" href="{% url 'admin_panel:finance_accounts' %}">Contas e recorrências</a>
+  <a class="btn-outline" href="{% url 'admin_panel:payment_history' %}">Pagamentos e webhooks</a>
+  <a class="btn-outline" href="{% url 'admin_panel:finance_export_csv' %}?{{ request.GET.urlencode }}">Exportar CSV</a>
+  <a class="btn-outline" href="{% url 'admin_panel:finance_export_pdf' %}?{{ request.GET.urlencode }}">Exportar PDF</a>
+</div>
+
+<div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Faturamento bruto</p>
+    <p class="mt-3 font-display text-3xl">{{ report.gross_revenue|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Vendas confirmadas + outras entradas</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Valores recebidos</p>
+    <p class="mt-3 font-display text-3xl">{{ report.received|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Pagamentos efetivamente confirmados</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Despesas operacionais</p>
+    <p class="mt-3 font-display text-3xl">{{ report.expenses|brl }}</p>
+    <p class="mt-2 text-xs text-muted">{{ report.paid_expenses|brl }} pagas no período</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Saldo em caixa</p>
+    <p class="mt-3 font-display text-3xl">{{ report.balance|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Inclui saldo inicial e pagamentos até a data final</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Custo de produção</p>
+    <p class="mt-3 font-display text-3xl">{{ report.production_cost|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Baseado nas receitas cadastradas</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Resultado estimado</p>
+    <p class="mt-3 font-display text-3xl">{{ report.result|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Faturamento − produção − despesas. Não é lucro líquido.</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">A receber</p>
+    <p class="mt-3 font-display text-3xl">{{ report.receivable_open|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Contas em aberto</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">A pagar</p>
+    <p class="mt-3 font-display text-3xl">{{ report.payable_open|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Contas em aberto</p>
+  </article>
+</div>
+
+<div class="painel-card mt-6">
+  <h2 class="font-display text-2xl">Fluxo de caixa diário (pagamentos confirmados)</h2>
+  <div class="mt-6 h-72">
+    <canvas id="cashFlowChart" aria-label="Gráfico de fluxo de caixa" role="img"
+            data-labels="{{ report.chart_labels|escapejs }}"
+            data-income="{{ report.chart_income|escapejs }}"
+            data-expenses="{{ report.chart_expenses|escapejs }}"></canvas>
+  </div>
+</div>
+
+<div class="painel-card mt-6">
+  <h2 class="font-display text-2xl">Lançamentos do período</h2>
+  <div class="mt-5 overflow-x-auto">
+    <table class="painel-table">
+      <thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Tipo</th><th>Valor</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for entry in report.entries %}
+        <tr>
+          <td>{{ entry.date|date:"d/m/Y" }}</td>
+          <td>{{ entry.description }}</td>
+          <td>{{ entry.category }}</td>
+          <td>{{ entry.source }}</td>
+          <td class="{% if entry.kind == 'income' %}text-green-700{% else %}text-brand-accent{% endif %}">{{ entry.amount|brl }}</td>
+          <td>{% if entry.paid %}Confirmado{% else %}Pendente{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="py-8 text-center text-muted">Nenhum lançamento no período.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_body %}
+<script src="{% static 'js/finance.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,14 @@
+Olá, {{ order.customer_name }}
+
+Recebemos seu pedido {{ order.number }} na {{ brand.name }}.
+
+Valor total: R$ {{ order.total|stringformat:"s" }}
+Forma de recebimento: {% if order.delivery_mode == "delivery" %}Entrega{% else %}Retirada na loja{% endif %}
+{% if order.desired_date %}Data desejada: {{ order.desired_date|date:"d/m/Y" }}{% endif %}
+
+Você pode acompanhar o andamento pelo link seguro enviado no site ou entrando em contato conosco.
+
+Este é um aviso de recebimento do pedido. O pagamento ainda pode estar pendente de confirmação.
+
+Com carinho,
+{{ brand.name }}

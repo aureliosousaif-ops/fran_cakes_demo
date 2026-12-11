@@ -1,0 +1,97 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}Pedido {{ order.number }}{% endblock %}
+
+{% block content %}
+<a class="text-sm text-brand-rose hover:underline" href="{% url 'admin_panel:order_list' %}">← Pedidos</a>
+
+<div class="mt-3 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="eyebrow">Pedido</p>
+    <h1 class="mt-2 text-4xl">{{ order.number }}</h1>
+    <p class="mt-2 text-sm text-muted">Criado em {{ order.created_at|date:"d/m/Y H:i" }}</p>
+  </div>
+  <span class="painel-badge bg-brand-blush px-4 py-2 text-sm text-brand-cocoa">{{ order.get_status_display }}</span>
+</div>
+
+<div class="mt-8 grid gap-6 xl:grid-cols-[1fr_360px]">
+  <div class="space-y-6">
+    <section class="painel-card">
+      <h2 class="font-display text-2xl">Itens</h2>
+      <ul class="mt-5 space-y-5">
+        {% for item in order.items.all %}
+        <li class="border-b border-brand-line pb-4 last:border-0 last:pb-0">
+          <p class="font-semibold">{{ item.product_name }} × {{ item.quantity }}</p>
+          {% if item.options %}<p class="mt-1 text-xs text-muted">{{ item.options_display }}</p>{% endif %}
+          {% if item.custom_text %}<p class="mt-1 text-xs italic">“{{ item.custom_text }}”</p>{% endif %}
+          {% if item.notes %}<p class="mt-1 text-xs text-muted">Obs.: {{ item.notes }}</p>{% endif %}
+          {% if item.requires_quote %}<p class="mt-1 text-xs font-semibold text-brand-accent">Requer orçamento</p>{% endif %}
+          <p class="mt-2 font-display text-lg">{{ item.line_total|brl }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+      <dl class="mt-6 space-y-2 border-t border-brand-line pt-5 text-sm">
+        <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd>{{ order.subtotal|brl }}</dd></div>
+        {% if order.discount > 0 %}<div class="flex justify-between text-brand-rose"><dt>Desconto</dt><dd>− {{ order.discount|brl }}</dd></div>{% endif %}
+        <div class="flex justify-between"><dt class="text-muted">Entrega</dt><dd>{{ order.delivery_fee|brl }}</dd></div>
+        <div class="flex justify-between pt-2 font-display text-xl"><dt>Total</dt><dd>{{ order.total|brl }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="painel-card">
+      <h2 class="font-display text-2xl">Atualizar status</h2>
+      <form method="post" action="{% url 'admin_panel:order_status_update' order.pk %}" class="mt-5 grid gap-4">
+        {% csrf_token %}
+        <div>
+          <label class="block text-sm font-semibold" for="{{ form.status.id_for_label }}">Novo status</label>
+          {{ form.status }}
+          {% if form.status.errors %}<p class="mt-1 text-xs text-brand-accent">{{ form.status.errors }}</p>{% endif %}
+        </div>
+        <div>
+          <label class="block text-sm font-semibold" for="{{ form.note.id_for_label }}">Observação (registrada na auditoria)</label>
+          {{ form.note }}
+        </div>
+        <div><button type="submit" class="btn-primary">Salvar status</button></div>
+      </form>
+    </section>
+  </div>
+
+  <aside class="space-y-6">
+    <section class="painel-card">
+      <h2 class="font-display text-2xl">Cliente</h2>
+      <dl class="mt-4 space-y-2 text-sm">
+        <dt class="text-muted">Nome</dt><dd class="font-semibold">{{ order.customer_name }}</dd>
+        <dt class="text-muted">E-mail</dt><dd>{{ order.email }}</dd>
+        <dt class="text-muted">Telefone</dt><dd>{{ order.phone }}</dd>
+        {% if order.customer %}<dt class="text-muted">Cadastro</dt><dd><a class="text-brand-rose hover:underline" href="{% url 'admin_panel:customer_update' order.customer.pk %}">Ver cliente</a></dd>{% endif %}
+      </dl>
+    </section>
+
+    <section class="painel-card">
+      <h2 class="font-display text-2xl">Entrega e pagamento</h2>
+      <dl class="mt-4 space-y-2 text-sm">
+        <dt class="text-muted">Modalidade</dt><dd>{{ order.get_delivery_mode_display }}</dd>
+        {% if order.address %}<dt class="text-muted">Endereço</dt><dd>{{ order.address }}, {{ order.complement }} — {{ order.city }}/{{ order.state }} · {{ order.cep }}</dd>{% endif %}
+        {% if order.desired_date %}<dt class="text-muted">Data desejada</dt><dd>{{ order.desired_date|date:"d/m/Y" }}</dd>{% endif %}
+        {% if order.desired_time %}<dt class="text-muted">Horário</dt><dd>{{ order.desired_time }}</dd>{% endif %}
+        <dt class="text-muted">Pagamento</dt><dd>{{ order.get_payment_method_display }}</dd>
+        <dt class="text-muted">Confirmação</dt>
+        <dd>
+          {% if order.paid_at %}
+            <span class="text-green-700">Pago em {{ order.paid_at|date:"d/m/Y H:i" }}</span>
+          {% else %}
+            <form method="post" action="{% url 'admin_panel:order_mark_paid' order.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="text-xs font-semibold text-brand-rose hover:underline">Marcar pagamento recebido</button>
+            </form>
+          {% endif %}
+        </dd>
+        {% if order.coupon_code %}<dt class="text-muted">Cupom</dt><dd>{{ order.coupon_code }}</dd>{% endif %}
+        {% if order.notes %}<dt class="text-muted">Observações</dt><dd>{{ order.notes }}</dd>{% endif %}
+      </dl>
+    </section>
+  </aside>
+</div>
+{% endblock %}

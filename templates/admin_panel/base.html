@@ -1,0 +1,122 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Painel administrativo{% endblock %} — {{ brand.short_name }}</title>
+  <link rel="icon" type="image/png" href="{% static 'assets/brand/favicon-oficial.png' %}">
+  <link rel="stylesheet" href="{% static 'dist/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-screen bg-brand-cream">
+  <div class="flex min-h-screen">
+    <aside class="hidden w-64 shrink-0 flex-col bg-brand-cocoa px-5 py-8 text-brand-cream lg:flex">
+      <a href="{% url 'admin_panel:dashboard' %}" class="flex items-center gap-3">
+        <img src="{% static 'assets/brand/logo-mono-oficial.webp' %}" alt="" class="h-11 w-11" width="44" height="44">
+        <span class="font-display text-lg leading-tight">Painel<br><span class="font-script text-xl text-brand-peach">Fran Menezes</span></span>
+      </a>
+
+      <nav class="mt-10 flex flex-1 flex-col gap-1" aria-label="Menu do painel">
+        <a class="painel-nav-link {% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}" href="{% url 'admin_panel:dashboard' %}">◈ &nbsp; Dashboard</a>
+        <a class="painel-nav-link {% if 'order' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:order_list' %}">▤ &nbsp; Pedidos</a>
+        <a class="painel-nav-link {% if 'product' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:product_list' %}">♧ &nbsp; Produtos</a>
+        <a class="painel-nav-link {% if 'ingredient' in request.resolver_match.url_name or 'recipe' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:ingredient_list' %}">◍ &nbsp; Ingredientes e receitas</a>
+        <a class="painel-nav-link {% if 'customer' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:customer_list' %}">♙ &nbsp; Clientes</a>
+        <a class="painel-nav-link {% if 'inventory' in request.resolver_match.url_name or 'stock' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:inventory_list' %}">▣ &nbsp; Estoque</a>
+        <a class="painel-nav-link {% if 'production' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:production_agenda' %}">◷ &nbsp; Produção</a>
+
+        {% if request.user.role != 'GERENTE' %}
+        <a class="painel-nav-link {% if 'category' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:category_list' %}">❀ &nbsp; Categorias</a>
+        <a class="painel-nav-link {% if 'gallery' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:gallery_list' %}">▧ &nbsp; Galeria</a>
+        <a class="painel-nav-link {% if 'review' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:review_list' %}">★ &nbsp; Avaliações</a>
+        <a class="painel-nav-link {% if 'coupon' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:coupon_list' %}">% &nbsp; Cupons</a>
+        <a class="painel-nav-link {% if 'home_content' in request.resolver_match.url_name or 'differentiator' in request.resolver_match.url_name or 'testimonial' in request.resolver_match.url_name or 'instagram_post' in request.resolver_match.url_name or 'legal_page' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:home_content_list' %}">✎ &nbsp; Conteúdos</a>
+        {% if perms.website.change_storeprofile %}
+        <a class="painel-nav-link {% if 'store_profile' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:store_profile_list' %}">⌂ &nbsp; Perfil da loja</a>
+        {% endif %}
+        {% if perms.website.change_faqitem %}
+        <a class="painel-nav-link {% if 'faq_item' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:faq_item_list' %}">? &nbsp; Perguntas frequentes</a>
+        {% endif %}
+        <a class="painel-nav-link {% if 'reward' in request.resolver_match.url_name or 'redemption' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:reward_list' %}">✦ &nbsp; Fidelidade</a>
+        <a class="painel-nav-link {% if 'marketing_audience' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:marketing_audience' %}">✉ &nbsp; Público de marketing</a>
+        {% endif %}
+
+        {% if request.user.role == 'DESENVOLVEDOR' or request.user.role == 'PROPRIETARIO' %}
+        <a class="painel-nav-link {% if 'shipping' in request.resolver_match.url_name or 'finance_settings' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:shipping_list' %}">⚙ &nbsp; Configurações</a>
+        <a class="painel-nav-link {% if 'finance' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:finance_dashboard' %}">◈ &nbsp; Financeiro</a>
+        <a class="painel-nav-link {% if request.resolver_match.url_name == 'finance_dre' %}is-active{% endif %}" href="{% url 'admin_panel:finance_dre' %}">▤ &nbsp; Resultado estimado</a>
+        <a class="painel-nav-link {% if 'whatsapp' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:whatsapp_dashboard' %}">◉ &nbsp; WhatsApp IA</a>
+        <a class="painel-nav-link {% if request.resolver_match.url_name == 'audit_list' %}is-active{% endif %}" href="{% url 'admin_panel:audit_list' %}">◇ &nbsp; Auditoria</a>
+        <a class="painel-nav-link {% if 'user' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:user_list' %}">♟ &nbsp; Usuários e cargos</a>
+        {% endif %}
+
+        {% if request.user.role == 'DESENVOLVEDOR' %}
+        <a class="painel-nav-link {% if 'app_setting' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:app_setting_list' %}">⚒ &nbsp; Parâmetros técnicos</a>
+        <a class="painel-nav-link {% if 'laboratorio' in request.resolver_match.url_name %}is-active{% endif %}" href="{% url 'admin_panel:laboratorio' %}">✦ &nbsp; Laboratório IA</a>
+        <a class="painel-nav-link {% if request.resolver_match.url_name == 'roles' %}is-active{% endif %}" href="{% url 'admin_panel:roles' %}">⚿ &nbsp; Papéis e permissões</a>
+        {% endif %}
+      </nav>
+
+      <div class="mt-8 space-y-2 border-t border-brand-cream/15 pt-6 text-sm">
+        <a class="block text-brand-cream/70 hover:text-brand-peach" href="{% url 'website:home' %}" target="_blank" rel="noopener noreferrer">↗ Ver o site</a>
+        {% if request.user.role == 'DESENVOLVEDOR' %}
+        <a class="block text-brand-cream/70 hover:text-brand-peach" href="{% url 'admin:index' %}">⚙ Admin avançado</a>
+        {% endif %}
+        <form method="post" action="{% url 'admin_panel:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="mt-4 text-brand-cream/60 hover:text-brand-peach">Sair</button>
+        </form>
+      </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <nav class="flex gap-2 overflow-x-auto border-b border-brand-line bg-brand-cocoa px-4 py-3 text-sm text-brand-cream lg:hidden" aria-label="Menu mobile do painel">
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:dashboard' %}">Dashboard</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:order_list' %}">Pedidos</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:product_list' %}">Produtos</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:ingredient_list' %}">Ingredientes</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:customer_list' %}">Clientes</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:inventory_list' %}">Estoque</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:production_agenda' %}">Produção</a>
+        {% if request.user.role != 'GERENTE' %}
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:category_list' %}">Categorias</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:gallery_list' %}">Galeria</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:review_list' %}">Avaliações</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:coupon_list' %}">Cupons</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:home_content_list' %}">Conteúdos</a>
+        {% if perms.website.change_storeprofile %}<a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:store_profile_list' %}">Perfil da loja</a>{% endif %}
+        {% if perms.website.change_faqitem %}<a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:faq_item_list' %}">Perguntas frequentes</a>{% endif %}
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:reward_list' %}">Fidelidade</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:marketing_audience' %}">Público de marketing</a>
+        {% endif %}
+        {% if request.user.role == 'DESENVOLVEDOR' or request.user.role == 'PROPRIETARIO' %}
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:shipping_list' %}">Configurações</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:finance_dashboard' %}">Financeiro</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:whatsapp_dashboard' %}">WhatsApp IA</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:audit_list' %}">Auditoria</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:user_list' %}">Usuários</a>
+        {% endif %}
+        {% if request.user.role == 'DESENVOLVEDOR' %}
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:app_setting_list' %}">Parâmetros técnicos</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:laboratorio' %}">Laboratório IA</a>
+        <a class="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-brand-cream/10" href="{% url 'admin_panel:roles' %}">Papéis e permissões</a>
+        {% endif %}
+      </nav>
+
+      <main class="flex-1 p-5 sm:p-8 lg:p-10">
+        {% if messages %}
+        <div class="mb-6 space-y-2">
+          {% for message in messages %}
+          <div class="rounded-xl border border-brand-line bg-white px-5 py-3 text-sm text-brand-cocoa shadow-soft">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <script src="{% static 'js/account.js' %}" defer></script>
+  {% block extra_body %}{% endblock %}
+</body>
+</html>

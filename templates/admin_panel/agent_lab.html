@@ -1,0 +1,91 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+
+{% block title %}Laboratório do Agente IA{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="eyebrow">Testes locais · Assistente Fran</p>
+    <h1 class="mt-2 text-4xl">Laboratório do Agente IA</h1>
+    <p class="mt-2 text-sm text-muted">
+      Modelo: <strong class="text-brand-cocoa">{{ model }}</strong>
+      · Groq: {% if configured %}<span class="text-green-700">configurada</span>{% else %}<span class="text-brand-accent">não configurada</span>{% endif %}
+    </p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <form method="post" action="{% url 'admin_panel:laboratorio_nova' %}">
+      {% csrf_token %}<button class="btn-primary" type="submit">+ Nova conversa</button>
+    </form>
+    <button type="button" class="btn-outline" id="lab-clear" data-url="{% url 'admin_panel:laboratorio_limpar' conversation.pk %}">Limpar conversa</button>
+  </div>
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-[260px_1fr]">
+  <aside class="painel-card h-fit">
+    <h2 class="font-display text-xl">Conversas</h2>
+    <nav class="mt-4 space-y-1" aria-label="Conversas do laboratório">
+      {% for item in conversations %}
+      <a href="{% url 'admin_panel:laboratorio' %}?conversa={{ item.pk }}"
+         class="block truncate rounded-xl px-3 py-2 text-sm {% if item.pk == conversation.pk %}bg-brand-blush font-semibold text-brand-cocoa{% else %}text-muted hover:bg-brand-blush/60{% endif %}">
+        {{ item.title }}
+      </a>
+      {% empty %}
+      <p class="text-xs text-muted">Nenhuma conversa.</p>
+      {% endfor %}
+    </nav>
+    <p class="mt-5 border-t border-brand-line pt-4 text-xs leading-relaxed text-muted">
+      O agente consulta somente dados reais do sistema por ferramentas controladas.
+      Nenhuma chave de API é enviada ao navegador.
+    </p>
+  </aside>
+
+  <section class="painel-card flex min-h-[560px] flex-col" id="lab-chat"
+           data-conversation="{{ conversation.pk }}"
+           data-send-url="{% url 'admin_panel:laboratorio_enviar' %}"
+           data-model="{{ model }}"
+           data-max-chars="{{ max_chars }}">
+    <header class="flex items-center justify-between border-b border-brand-line pb-4">
+      <div>
+        <h2 class="font-display text-2xl">Assistente Fran</h2>
+        <p class="text-xs text-muted">Fran Menezes Doceria · português do Brasil</p>
+      </div>
+      <span id="lab-status" class="painel-badge bg-brand-blush text-brand-cocoa">Pronta</span>
+    </header>
+
+    <div id="lab-messages" class="flex flex-1 flex-col gap-3 overflow-y-auto py-5" aria-live="polite">
+      {% for msg in messages %}
+      <div class="max-w-[85%] rounded-2xl px-4 py-3 text-sm {% if msg.role == 'user' %}ml-auto bg-brand-cocoa text-brand-cream{% else %}bg-brand-blush text-brand-cocoa{% endif %} {% if msg.is_error %}border border-brand-accent{% endif %}">
+        <p class="mb-1 text-[10px] uppercase tracking-wide opacity-60">{{ msg.get_role_display }}</p>
+        {{ msg.content|linebreaksbr }}
+      </div>
+      {% empty %}
+      <div class="m-auto max-w-md text-center text-sm text-muted">
+        <p class="font-script text-3xl text-brand-rose">Olá!</p>
+        <p class="mt-2">Pergunte sobre produtos, preços, disponibilidade, orçamento ou pedidos.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div id="lab-processing" class="hidden py-2 text-sm text-brand-rose" role="status">
+      <span class="inline-block animate-pulse">●</span> A Assistente Fran está consultando o sistema...
+    </div>
+    <div id="lab-error" class="hidden rounded-xl bg-brand-blush p-3 text-sm text-brand-cocoa" role="alert"></div>
+
+    <form id="lab-form" class="mt-3 flex flex-col gap-3 border-t border-brand-line pt-4 sm:flex-row">
+      {% csrf_token %}
+      <label class="sr-only" for="lab-input">Mensagem</label>
+      <textarea id="lab-input" rows="2" maxlength="{{ max_chars }}"
+                placeholder="Escreva sua mensagem..."
+                class="min-h-[52px] flex-1 resize-none rounded-xl border border-brand-line bg-brand-cream px-4 py-3 text-sm focus:border-brand-rose focus:outline-none"></textarea>
+      <div class="flex flex-col items-stretch gap-2 sm:w-40">
+        <button type="submit" id="lab-send" class="btn-primary justify-center">Enviar</button>
+        <span class="text-center text-[11px] text-muted"><span id="lab-count">0</span>/{{ max_chars }}</span>
+      </div>
+    </form>
+    <p class="mt-2 text-[11px] text-muted">Modelo em uso: {{ model }}</p>
+  </section>
+</div>
+
+<script src="{% static 'js/agent_lab.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,203 @@
+{% load static %}
+<div id="intro" class="intro-overlay intro-cinema" role="dialog" aria-modal="true"
+     aria-label="Apresentação da {{ brand.name }}" data-intro>
+
+  <!-- Símbolos reutilizáveis: decorações e ferramentas construídas em SVG -->
+  <svg class="intro-symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="intro-rosette" viewBox="0 0 40 40">
+      <g fill="#efb0c0">
+        <ellipse cx="20" cy="10" rx="6.5" ry="10"/>
+        <ellipse cx="20" cy="10" rx="6.5" ry="10" transform="rotate(72 20 20)"/>
+        <ellipse cx="20" cy="10" rx="6.5" ry="10" transform="rotate(144 20 20)"/>
+        <ellipse cx="20" cy="10" rx="6.5" ry="10" transform="rotate(216 20 20)"/>
+        <ellipse cx="20" cy="10" rx="6.5" ry="10" transform="rotate(288 20 20)"/>
+      </g>
+      <circle cx="20" cy="20" r="6" fill="#f8d3dd"/>
+      <path d="M20 15c5 2 7 7 4 11" fill="none" stroke="#d989a1" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="intro-strawberry" viewBox="0 0 40 46">
+      <path d="M20 15c12 0 15 11 0 29C5 26 8 15 20 15Z" fill="#d63b4d"/>
+      <path d="M20 12 12 6l6 2 2-6 2 6 6-2-8 6Z" fill="#4d8c50"/>
+      <g fill="#ffe6b8">
+        <circle cx="16" cy="23" r="1"/><circle cx="24" cy="23" r="1"/>
+        <circle cx="20" cy="28" r="1"/><circle cx="14" cy="30" r="1"/>
+        <circle cx="26" cy="30" r="1"/><circle cx="20" cy="35" r="1"/>
+      </g>
+    </symbol>
+    <symbol id="intro-blossom" viewBox="0 0 40 40">
+      <g fill="#fbd9e2">
+        <ellipse cx="20" cy="10" rx="6" ry="9"/>
+        <ellipse cx="20" cy="10" rx="6" ry="9" transform="rotate(72 20 20)"/>
+        <ellipse cx="20" cy="10" rx="6" ry="9" transform="rotate(144 20 20)"/>
+        <ellipse cx="20" cy="10" rx="6" ry="9" transform="rotate(216 20 20)"/>
+        <ellipse cx="20" cy="10" rx="6" ry="9" transform="rotate(288 20 20)"/>
+      </g>
+      <circle cx="20" cy="20" r="4.5" fill="#c88090"/>
+    </symbol>
+    <symbol id="intro-spatula" viewBox="0 0 220 60">
+      <rect x="0" y="25" width="132" height="10" rx="5" fill="#b98b72"/>
+      <path d="M130 15 208 9 216 51 130 45Z" fill="#f1ded9" stroke="#b98b72" stroke-width="2"/>
+      <path d="M150 19 204 15" stroke="#ffffff" stroke-width="2" opacity=".7"/>
+    </symbol>
+    <symbol id="intro-piping" viewBox="0 0 120 150">
+      <path d="M10 18 104 36 70 134 40 134Z" fill="#f7dfe5" stroke="#c98fa1" stroke-width="2"/>
+      <path d="M10 18q40-18 94 18" fill="none" stroke="#c98fa1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 134h30l-5 15H45Z" fill="#b98b72"/>
+      <path d="M48 149h14" stroke="#8e6657" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- Fundo contínuo: seda rosa, flores e partículas de luz -->
+  <div class="intro-ambience" aria-hidden="true">
+    <span class="intro-ambience-orb intro-ambience-orb-a"></span>
+    <span class="intro-ambience-orb intro-ambience-orb-b"></span>
+    <svg class="intro-silk" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="intro-silk-light" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff9f5"/>
+          <stop offset=".5" stop-color="#f8e8e7"/>
+          <stop offset="1" stop-color="#e8b6a7"/>
+        </linearGradient>
+        <linearGradient id="intro-silk-deep" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d8a0af"/>
+          <stop offset="1" stop-color="#f8e8e7"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 560C240 470 430 690 720 590S1180 470 1440 600V900H0Z" fill="url(#intro-silk-light)" opacity=".75"/>
+      <path d="M0 730C260 610 470 850 760 720S1200 610 1440 740V900H0Z" fill="url(#intro-silk-deep)" opacity=".55"/>
+      <path d="M0 500C300 430 500 620 780 540S1190 430 1440 540" fill="none" stroke="#fff9f5" stroke-width="3" opacity=".45"/>
+    </svg>
+    <img src="{% static 'assets/patterns/floral-corner.svg' %}" alt="" class="intro-bg-flower intro-bg-flower-tl">
+    <img src="{% static 'assets/patterns/floral-corner.svg' %}" alt="" class="intro-bg-flower intro-bg-flower-br">
+    <div class="intro-bokeh">
+      {% for i in "1234567890123456" %}
+      <span style="left: {% widthratio forloop.counter0 16 100 %}%; top: {{ forloop.counter0|add:6 }}%;"></span>
+      {% endfor %}
+    </div>
+    <span class="intro-vignette"></span>
+  </div>
+
+  <!-- PLANO ÚNICO: o bolo é montado, decorado e se transforma na marca -->
+  <section class="intro-scene intro-scene-cake" aria-hidden="true" data-intro-scene="cake">
+    <div class="intro-stage">
+      <div class="intro-camera" data-intro-camera>
+        <div class="intro-world" data-intro-world>
+
+          <div class="intro-stand" aria-hidden="true">
+            <span class="intro-stand-top"></span>
+            <span class="intro-stand-stem"></span>
+            <span class="intro-stand-foot"></span>
+          </div>
+
+          <div class="intro-cake" data-intro-cake>
+            <div class="cake-tier cake-tier-bottom" data-intro-sponge="1">
+              <span class="cake-side"></span><span class="cake-top"></span>
+            </div>
+            <div class="cake-filling" data-intro-filling>
+              <svg viewBox="0 0 320 30" preserveAspectRatio="none">
+                <path d="M0 12q20-14 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0V30H0Z" fill="#f2b6c6"/>
+              </svg>
+            </div>
+            <div class="cake-tier cake-tier-top" data-intro-sponge="2">
+              <span class="cake-side"></span><span class="cake-top"></span>
+            </div>
+            <div class="cake-coat" data-intro-coat>
+              <span class="cake-coat-side"></span><span class="cake-coat-top"></span>
+            </div>
+            <div class="cake-ganache" data-intro-ganache>
+              <svg viewBox="0 0 320 110" preserveAspectRatio="none">
+                <ellipse cx="160" cy="26" rx="158" ry="26" fill="#4f2c24"/>
+                <g class="cake-drips" fill="#4f2c24">
+                  <rect x="12" y="30" width="16" height="58" rx="8"/>
+                  <rect x="46" y="30" width="13" height="38" rx="7"/>
+                  <rect x="78" y="30" width="18" height="74" rx="9"/>
+                  <rect x="118" y="30" width="12" height="44" rx="6"/>
+                  <rect x="148" y="30" width="19" height="64" rx="9"/>
+                  <rect x="188" y="30" width="14" height="40" rx="7"/>
+                  <rect x="220" y="30" width="17" height="78" rx="9"/>
+                  <rect x="258" y="30" width="13" height="48" rx="7"/>
+                  <rect x="290" y="30" width="16" height="60" rx="8"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="cake-decor" data-intro-decor>
+              {% for i in "12345678" %}
+              <span class="cake-item cake-rosette" data-intro-rosette style="--x: {% widthratio forloop.counter0 8 100 %}%; --y: {{ forloop.counter0|add:176 }}px; --r: {{ forloop.counter0|add:8 }}deg;">
+                <svg viewBox="0 0 40 40"><use href="#intro-rosette"/></svg>
+              </span>
+              {% endfor %}
+              {% for i in "1234" %}
+              <span class="cake-item cake-fruit" data-intro-fruit style="--x: {{ forloop.counter0|add:38 }}%; --y: {{ forloop.counter0|add:198 }}px; --r: {{ forloop.counter0|add:10 }}deg;">
+                <svg viewBox="0 0 40 46"><use href="#intro-strawberry"/></svg>
+              </span>
+              {% endfor %}
+              {% for i in "123" %}
+              <span class="cake-item cake-blossom" data-intro-flower style="--x: {% widthratio forloop.counter 4 100 %}%; --y: {{ forloop.counter0|add:190 }}px;">
+                <svg viewBox="0 0 40 40"><use href="#intro-blossom"/></svg>
+              </span>
+              {% endfor %}
+              {% for i in "12345678" %}
+              <span class="cake-item cake-rosette cake-rosette-base" data-intro-rosette-base style="--x: {% widthratio forloop.counter0 8 100 %}%; --y: 4px;">
+                <svg viewBox="0 0 40 40"><use href="#intro-rosette"/></svg>
+              </span>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="intro-tool intro-spatula" data-intro-spatula aria-hidden="true">
+            <svg viewBox="0 0 220 60"><use href="#intro-spatula"/></svg>
+          </div>
+          <div class="intro-tool intro-piping" data-intro-piping aria-hidden="true">
+            <svg viewBox="0 0 120 150"><use href="#intro-piping"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partículas que acompanham a montagem -->
+  <div class="intro-particles" aria-hidden="true">
+    {% for i in "123456789012" %}
+    <span class="intro-crumb" data-intro-crumb style="left: {% widthratio forloop.counter0 12 100 %}%; bottom: {{ forloop.counter0|add:12 }}%;"></span>
+    {% endfor %}
+    {% for i in "123456789012" %}
+    <span class="intro-sparkle" data-intro-sparkle style="left: {% widthratio forloop.counter0 12 100 %}%; top: {{ forloop.counter0|add:10 }}%;"></span>
+    {% endfor %}
+  </div>
+
+  <!-- A marca emerge do mesmo enquadramento, sem corte -->
+  <section class="intro-scene intro-scene-brand" aria-hidden="true" data-intro-scene="brand">
+    <div class="intro-content">
+      <img src="{% static 'assets/brand/logo-mono-oficial.webp' %}" alt="Logo da {{ brand.name }}"
+           class="intro-logo" width="160" height="160" data-intro-brand>
+      <h2 class="intro-name" data-intro-brand>{{ brand.short_name }}</h2>
+      <p class="intro-script" data-intro-brand>Doceria</p>
+      <div class="intro-divider" data-intro-brand><span>✿</span></div>
+      <p class="intro-slogan" data-intro-brand>{{ brand.slogan }}</p>
+      <a href="{% url 'website:intro_complete' %}" class="btn-primary intro-enter" data-intro-enter data-intro-brand>
+        Entrar na doceria
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="intro-petals" aria-hidden="true">
+    {% for i in "12345678" %}
+    <img src="{% static 'assets/patterns/petal.svg' %}" alt="" class="intro-petal"
+         style="left: {% widthratio forloop.counter0 8 100 %}%; animation-delay: {{ forloop.counter0 }}s; animation-duration: {{ forloop.counter|add:7 }}s;">
+    {% endfor %}
+  </div>
+
+  <span class="intro-bloom" aria-hidden="true" data-intro-bloom></span>
+
+  <a href="{% url 'website:intro_complete' %}" class="intro-skip" data-intro-skip>Pular introdução</a>
+
+  <noscript>
+    <style>
+      .intro-scene-cake { display: none; }
+      .intro-scene-brand { opacity: 1 !important; visibility: visible !important; }
+      .intro-skip { opacity: 1 !important; }
+    </style>
+  </noscript>
+</div>

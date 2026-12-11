@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Monograma FM da Fran Menezes Doceria">
+  <!-- ATENÇÃO: ASSET PROVISÓRIO. Substituir pelo arquivo original fornecido pelo cliente.
+       Ver docs/ASSETS.md. Não redesenhar a logo definitiva sem autorização. -->
+  <defs>
+    <linearGradient id="circleRose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D792A1"/>
+      <stop offset="55%" stop-color="#C88090"/>
+      <stop offset="100%" stop-color="#B96E80"/>
+    </linearGradient>
+    <radialGradient id="innerGlow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="100" cy="100" r="96" fill="#F8E8E7"/>
+  <circle cx="100" cy="100" r="88" fill="url(#circleRose)"/>
+  <circle cx="100" cy="100" r="88" fill="url(#innerGlow)"/>
+
+  <!-- anéis ornamentais delicados -->
+  <circle cx="100" cy="100" r="81" fill="none" stroke="#FFF9F5" stroke-opacity=".72" stroke-width="1.2"/>
+  <circle cx="100" cy="100" r="76" fill="none" stroke="#604038" stroke-opacity=".28" stroke-width=".8"/>
+
+  <!-- pequenos pontos florais ao redor -->
+  <g fill="#FFF9F5" fill-opacity=".88">
+    <circle cx="100" cy="25" r="2.4"/>
+    <circle cx="175" cy="100" r="2.4"/>
+    <circle cx="100" cy="175" r="2.4"/>
+    <circle cx="25" cy="100" r="2.4"/>
+  </g>
+  <g fill="#E8B6A7" fill-opacity=".95">
+    <circle cx="147" cy="53" r="1.8"/>
+    <circle cx="147" cy="147" r="1.8"/>
+    <circle cx="53" cy="147" r="1.8"/>
+    <circle cx="53" cy="53" r="1.8"/>
+  </g>
+
+  <!-- monograma -->
+  <text x="100" y="118" text-anchor="middle" fill="#604038"
+        font-family="Georgia, 'Times New Roman', serif" font-size="68"
+        font-weight="500" letter-spacing="-6">FM</text>
+
+  <!-- vinheta inferior -->
+  <path d="M74 150 Q100 164 126 150" fill="none" stroke="#604038" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

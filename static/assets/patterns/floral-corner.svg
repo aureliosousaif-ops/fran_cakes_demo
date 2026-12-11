@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" fill="none">
+  <!-- Elemento decorativo original criado para o projeto (não é a logo). -->
+  <g stroke="#C88090" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round">
+    <path d="M8 252C38 198 60 152 120 112c34-23 74-36 132-40"/>
+    <path d="M40 240c-4-28 4-48 22-62"/>
+    <path d="M74 196c-18-14-26-30-24-50"/>
+    <path d="M104 154c-2-24 8-42 30-54"/>
+    <path d="M146 118c-8-22-4-40 14-56"/>
+  </g>
+  <g fill="#E8B6A7" fill-opacity=".8">
+    <ellipse cx="31" cy="178" rx="14" ry="6" transform="rotate(-52 31 178)"/>
+    <ellipse cx="83" cy="145" rx="15" ry="6" transform="rotate(32 83 145)"/>
+    <ellipse cx="134" cy="99" rx="15" ry="6" transform="rotate(-45 134 99)"/>
+    <ellipse cx="178" cy="64" rx="13" ry="5" transform="rotate(38 178 64)"/>
+  </g>
+  <g fill="#C88090" fill-opacity=".72">
+    <circle cx="120" cy="112" r="9"/>
+    <circle cx="120" cy="112" r="3.5" fill="#FFF9F5"/>
+  </g>
+  <g fill="#E85B9B" fill-opacity=".6">
+    <circle cx="60" cy="204" r="5"/>
+    <circle cx="164" cy="88" r="4"/>
+  </g>
+</svg>

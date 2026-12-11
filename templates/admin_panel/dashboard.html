@@ -1,0 +1,154 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_head %}
+<script src="{% static 'vendor/chart.umd.js' %}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="eyebrow">Visão geral</p>
+    <h1 class="mt-2 text-4xl sm:text-5xl">Dashboard</h1>
+    <p class="mt-2 text-sm text-muted">{{ metrics.label }} · dados reais do sistema</p>
+  </div>
+  <form method="get" class="flex flex-wrap items-end gap-2">
+    <label class="text-xs text-muted">De<input type="date" name="de" class="ml-2 rounded-lg border border-brand-line bg-white px-3 py-2 text-sm" value="{{ request.GET.de }}"></label>
+    <label class="text-xs text-muted">Até<input type="date" name="ate" class="ml-2 rounded-lg border border-brand-line bg-white px-3 py-2 text-sm" value="{{ request.GET.ate }}"></label>
+    <button type="submit" class="btn-primary !min-h-0 !px-5 !py-2 text-xs">Filtrar</button>
+    <a class="btn-ghost !min-h-0 !px-3 !py-2 text-xs" href="{% url 'admin_panel:dashboard' %}">Limpar</a>
+  </form>
+</div>
+
+<!-- Indicadores disponíveis -->
+<div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Faturamento confirmado</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.revenue|brl }}</p>
+    {% if metrics.variation is not None %}
+    <p class="mt-2 text-xs {% if metrics.variation >= 0 %}text-green-700{% else %}text-brand-accent{% endif %}">
+      {% if metrics.variation >= 0 %}↑{% else %}↓{% endif %} {{ metrics.variation|floatformat:1 }}% vs. período anterior
+    </p>
+    {% else %}
+    <p class="mt-2 text-xs text-muted">Sem comparativo no período anterior</p>
+    {% endif %}
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Pedidos no período</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.total_orders }}</p>
+    <p class="mt-2 text-xs text-muted">Excluídos os cancelados</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Pendentes</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.pending }}</p>
+    <p class="mt-2 text-xs text-muted">Recebidos, aguardando pagamento ou orçamento</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Concluídos</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.completed }}</p>
+    <p class="mt-2 text-xs text-muted">Status "Concluído"</p>
+  </article>
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Ticket médio</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.ticket|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Faturamento ÷ pedidos confirmados</p>
+  </article>
+  {% if metrics.cogs_available %}
+  <article class="painel-card">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Custo de produção (estimado)</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.production_cost|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Baseado nas receitas cadastradas</p>
+  </article>
+  <article class="painel-card xl:col-span-2">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Resultado bruto estimado</p>
+    <p class="mt-3 font-display text-3xl text-brand-cocoa">{{ metrics.gross_result|brl }}</p>
+    <p class="mt-2 text-xs text-muted">Faturamento confirmado − custo de produção. Não inclui despesas operacionais (Fase 7).</p>
+  </article>
+  {% else %}
+  <article class="painel-card xl:col-span-3">
+    <p class="text-xs font-semibold uppercase tracking-wide text-muted">Indicadores ainda indisponíveis</p>
+    <div class="mt-3 grid gap-2 text-sm text-muted sm:grid-cols-3">
+      <p><strong class="text-brand-cocoa">Custo de produção</strong><br><span class="text-xs">Depende de receitas (Fase 6)</span></p>
+      <p><strong class="text-brand-cocoa">Resultado bruto</strong><br><span class="text-xs">Depende de receitas (Fase 6)</span></p>
+      <p><strong class="text-brand-cocoa">Despesas</strong><br><span class="text-xs">Depende do financeiro (Fase 7)</span></p>
+    </div>
+  </article>
+  {% endif %}
+  <article class="painel-card xl:col-span-4">
+    <p class="text-sm text-brand-cocoa-soft">
+      <strong>Faturamento não é lucro.</strong> O resultado bruto acima não inclui despesas operacionais,
+      impostos ou custos não cadastrados. Nenhum valor é inventado.
+    </p>
+  </article>
+</div>
+
+<!-- Gráfico -->
+<div class="painel-card mt-6">
+  <h2 class="font-display text-2xl">Faturamento confirmado por dia</h2>
+  <div class="mt-6 h-72">
+    <canvas id="salesChart" aria-label="Gráfico de faturamento diário" role="img"
+            data-labels="{{ metrics.chart_labels|escapejs }}"
+            data-values="{{ metrics.chart_values|escapejs }}"></canvas>
+  </div>
+</div>
+
+<div class="mt-6 grid gap-6 xl:grid-cols-2">
+  <section class="painel-card">
+    <h2 class="font-display text-2xl">Produtos mais vendidos</h2>
+    {% if metrics.top_products %}
+    <table class="painel-table mt-5">
+      <thead><tr><th>Produto</th><th>Qtd.</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for item in metrics.top_products %}
+        <tr><td>{{ item.product_name }}</td><td>{{ item.quantity|floatformat:0 }}</td><td>{{ item.total|brl }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="mt-4 text-sm text-muted">Nenhuma venda confirmada no período.</p>{% endif %}
+  </section>
+
+  <section class="painel-card">
+    <h2 class="font-display text-2xl">Pedidos recentes</h2>
+    {% if metrics.recent_orders %}
+    <table class="painel-table mt-5">
+      <thead><tr><th>Pedido</th><th>Cliente</th><th>Status</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for order in metrics.recent_orders %}
+        <tr>
+          <td><a class="font-semibold text-brand-rose hover:underline" href="{% url 'admin_panel:order_detail' order.pk %}">{{ order.number }}</a></td>
+          <td>{{ order.customer_name }}</td>
+          <td><span class="painel-badge bg-brand-blush text-brand-cocoa">{{ order.get_status_display }}</span></td>
+          <td>{{ order.total|brl }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="mt-4 text-sm text-muted">Nenhum pedido cadastrado.</p>{% endif %}
+  </section>
+</div>
+
+<div class="painel-card mt-6">
+  <h2 class="font-display text-2xl">Estoque baixo</h2>
+  {% if metrics.low_stock %}
+  <table class="painel-table mt-5">
+    <thead><tr><th>Ingrediente</th><th>Disponível</th><th>Mínimo</th><th>Unidade</th></tr></thead>
+    <tbody>
+      {% for item in metrics.low_stock %}
+      <tr><td class="font-semibold">{{ item.name }}</td><td>{{ item.available_quantity }}</td><td>{{ item.min_quantity }}</td><td>{{ item.unit }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="mt-3 text-sm text-muted">
+    {% if metrics.low_stock_available %}Nenhum ingrediente abaixo do mínimo no momento.{% else %}O módulo de estoque será implementado na Fase 6.{% endif %}
+  </p>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_body %}
+<script src="{% static 'js/dashboard.js' %}" defer></script>
+{% endblock %}

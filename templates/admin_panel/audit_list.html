@@ -1,0 +1,28 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+
+{% block title %}Auditoria{% endblock %}
+
+{% block content %}
+<div><p class="eyebrow">Segurança</p><h1 class="mt-2 text-4xl">Auditoria</h1>
+<p class="mt-2 text-sm text-muted">Registro imutável de operações e autenticações.</p></div>
+
+<div class="painel-card mt-6 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr><th>Data</th><th>Usuário</th><th>Ação</th><th>Objeto</th><th>IP</th></tr></thead>
+    <tbody>
+      {% for log in logs %}
+      <tr>
+        <td>{{ log.created_at|date:"d/m/Y H:i" }}</td>
+        <td>{{ log.user.email|default:"Sistema" }}</td>
+        <td>{{ log.get_action_display }}</td>
+        <td>{{ log.object_repr|default:"—" }} <span class="text-xs text-muted">{{ log.model_label }}</span></td>
+        <td class="text-xs text-muted">{{ log.ip_address|default:"—" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="py-8 text-center text-muted">Nenhum registro.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

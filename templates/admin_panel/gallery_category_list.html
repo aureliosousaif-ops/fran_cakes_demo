@@ -1,0 +1,38 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+
+{% block title %}Categorias da galeria{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div><p class="eyebrow">Galeria</p><h1 class="mt-2 text-4xl">Categorias da galeria</h1></div>
+  <div class="flex gap-2">
+    <a class="btn-outline" href="{% url 'admin_panel:gallery_list' %}">← Fotografias</a>
+    <a class="btn-primary" href="{% url 'admin_panel:gallery_category_create' %}">+ Nova categoria</a>
+  </div>
+</div>
+
+<div class="painel-card mt-6 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr><th>Categoria</th><th>Slug</th><th>Ordem</th><th>Ativa</th><th></th></tr></thead>
+    <tbody>
+      {% for category in categories %}
+      <tr>
+        <td class="font-semibold">{{ category.name }}</td>
+        <td>{{ category.slug }}</td>
+        <td>{{ category.position }}</td>
+        <td>{% if category.is_active %}Sim{% else %}Não{% endif %}</td>
+        <td class="whitespace-nowrap text-right">
+          <a class="text-brand-rose hover:underline" href="{% url 'admin_panel:gallery_category_update' category.pk %}">Editar</a>
+          <form class="mt-1" method="post" action="{% url 'admin_panel:gallery_category_delete' category.pk %}" onsubmit="return confirm('Remover esta categoria? As fotos ficarão sem categoria.');">
+            {% csrf_token %}<button class="text-xs text-muted hover:text-brand-accent" type="submit">Remover</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="py-8 text-center text-muted">Nenhuma categoria cadastrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Espaço reservado para fotografia de doces e sobremesas">
+  <!-- PLACEHOLDER PROVISÓRIO — substituir pela fotografia real da marca. Ver docs/ASSETS.md -->
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9F5"/>
+      <stop offset="100%" stop-color="#F8E8E7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg3)"/>
+  <circle cx="600" cy="430" r="270" fill="#E8B6A7" fill-opacity=".22"/>
+  <g fill="none" stroke="#C88090" stroke-opacity=".5" stroke-width="3">
+    <path d="M450 540c0-72 52-130 116-130s116 58 116 130" />
+    <path d="M430 540h340l-30 120H460L430 540Z"/>
+    <path d="M520 410v-44M600 410v-58M680 410v-44" stroke-linecap="round"/>
+    <ellipse cx="370" cy="620" rx="52" ry="26"/>
+    <ellipse cx="830" cy="620" rx="52" ry="26"/>
+  </g>
+  <g fill="#E85B9B" fill-opacity=".55">
+    <circle cx="520" cy="356" r="9"/><circle cx="600" cy="340" r="9"/><circle cx="680" cy="356" r="9"/>
+  </g>
+  <text x="600" y="795" text-anchor="middle" fill="#604038" fill-opacity=".75"
+        font-family="'DM Sans', Arial, sans-serif" font-size="30" letter-spacing="8">FOTO DOS DOCES</text>
+  <text x="600" y="835" text-anchor="middle" fill="#604038" fill-opacity=".45"
+        font-family="'DM Sans', Arial, sans-serif" font-size="18" letter-spacing="2">Substitua pela fotografia real da marca</text>
+</svg>

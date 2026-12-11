@@ -1,0 +1,32 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}Movimentações de estoque{% endblock %}
+
+{% block content %}
+<a class="text-sm text-brand-rose hover:underline" href="{% url 'admin_panel:inventory_list' %}← Estoque</a>
+<div class="mt-3"><p class="eyebrow">Histórico</p><h1 class="mt-2 text-4xl">Movimentações</h1></div>
+
+<div class="painel-card mt-6 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr><th>Data</th><th>Ingrediente</th><th>Tipo</th><th>Qtd.</th><th>Custo unit.</th><th>Saldo</th><th>Pedido</th><th>Referência</th></tr></thead>
+    <tbody>
+      {% for move in movements %}
+      <tr>
+        <td>{{ move.date|date:"d/m/Y" }}</td>
+        <td class="font-semibold">{{ move.ingredient.name }}</td>
+        <td>{{ move.get_type_display }}</td>
+        <td>{{ move.quantity }} {{ move.ingredient.unit }}</td>
+        <td>{{ move.unit_cost|brl }}</td>
+        <td>{{ move.balance_after }}</td>
+        <td>{{ move.order.number|default:"—" }}</td>
+        <td class="text-xs text-muted">{{ move.reason|default:move.reference }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8" class="py-8 text-center text-muted">Nenhuma movimentação registrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}{% if active_category %}{{ active_category.name }}{% else %}Cardápio{% endif %} — {{ brand.name }}{% endblock %}
+{% block meta_description %}Conheça o cardápio da {{ brand.name }}: bolos, doces e sobremesas.{% endblock %}
+
+{% block content %}
+<div class="bg-paper pt-28">
+  <section class="container-fran section !pt-10">
+    <div class="text-center" data-reveal>
+      <p class="eyebrow">Nosso cardápio</p>
+      <h1 class="mt-3 text-5xl sm:text-6xl">{% if active_category %}{{ active_category.name }}{% else %}Doces para cada momento{% endif %}</h1>
+      <div class="divider-ornament mt-5"><span class="font-script text-xl">✿</span></div>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-2" data-reveal>
+      <a class="rounded-full px-4 py-2 text-sm transition {% if not active_category %}bg-brand-rose text-brand-cream{% else %}bg-white/70 text-brand-cocoa hover:bg-brand-blush{% endif %}"
+         href="{% url 'catalog:product_list' %}">Todos</a>
+      {% for category in categories %}
+      <a class="rounded-full px-4 py-2 text-sm transition {% if active_category and active_category.slug == category.slug %}bg-brand-rose text-brand-cream{% else %}bg-white/70 text-brand-cocoa hover:bg-brand-blush{% endif %}"
+         href="{% url 'catalog:product_list' %}?categoria={{ category.slug }}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+
+    <form class="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-2" method="get" action="{% url 'catalog:product_list' %}" data-reveal>
+      {% if active_category %}<input type="hidden" name="categoria" value="{{ active_category.slug }}">{% endif %}
+      <input type="search" name="q" value="{{ query }}" placeholder="Buscar por nome..."
+             aria-label="Buscar produtos"
+             class="min-w-[200px] flex-1 rounded-full border border-brand-line bg-white/80 px-5 py-3 text-sm focus:border-brand-rose focus:outline-none">
+      <select name="disponibilidade" aria-label="Disponibilidade" class="rounded-full border border-brand-line bg-white/80 px-4 py-3 text-sm focus:border-brand-rose focus:outline-none">
+        <option value="all" {% if availability == 'all' %}selected{% endif %}>Todos</option>
+        <option value="available" {% if availability == 'available' %}selected{% endif %}>Disponíveis</option>
+        <option value="unavailable" {% if availability == 'unavailable' %}selected{% endif %}>Indisponíveis</option>
+      </select>
+      <select name="ordem" aria-label="Ordenar por" class="rounded-full border border-brand-line bg-white/80 px-4 py-3 text-sm focus:border-brand-rose focus:outline-none">
+        {% for key, label in sort_options.items %}
+        <option value="{{ key }}" {% if sort == key %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn-primary !px-6">Filtrar</button>
+    </form>
+
+    {% if products %}
+    <p class="mt-8 text-center text-xs text-muted">{{ products.paginator.count }} produto(s) encontrado(s)</p>
+    <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {% for product in products %}
+      <article class="card-elegant product-card group flex flex-col overflow-hidden" data-reveal data-touch-card>
+        <a href="{{ product.get_absolute_url }}" class="photo-card skeleton-wrap relative block aspect-[4/3] bg-brand-blush" data-skeleton-wrap>
+          {% if product.image %}
+          <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" decoding="async" data-skeleton>
+          {% else %}
+          <img src="{% static 'assets/placeholders/placeholder-cake-rose.svg' %}" alt="Imagem ilustrativa provisória de {{ product.name }}" class="opacity-90" loading="lazy" decoding="async" data-skeleton>
+          {% endif %}
+          <span class="card-shine"></span>
+          <span class="absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-semibold
+                       {% if product.is_available %}bg-brand-cream/90 text-brand-cocoa{% else %}bg-brand-cocoa/80 text-brand-cream{% endif %}">
+            {% if product.is_available %}Disponível{% else %}Indisponível{% endif %}
+          </span>
+        </a>
+        <div class="flex flex-1 flex-col p-6">
+          {% if product.category %}<p class="eyebrow">{{ product.category.name }}</p>{% endif %}
+          <h2 class="mt-2 font-display text-2xl"><a class="hover:text-brand-rose" href="{{ product.get_absolute_url }}">{{ product.name }}</a></h2>
+          {% if product.short_description %}<p class="mt-2 flex-1 text-sm text-muted">{{ product.short_description }}</p>{% endif %}
+          <p class="mt-4 font-display text-2xl text-brand-cocoa">{{ product.price|brl }}</p>
+          <a class="btn-outline btn-press mt-5 w-full justify-center" href="{{ product.get_absolute_url }}">Personalizar e encomendar</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if products.has_other_pages %}
+    <nav class="mt-12 flex flex-wrap items-center justify-center gap-2" aria-label="Paginação">
+      {% if products.has_previous %}
+      <a class="rounded-full border border-brand-line px-4 py-2 text-sm hover:bg-brand-blush" href="?{{ query_string }}&pagina={{ products.previous_page_number }}">Anterior</a>
+      {% endif %}
+      <span class="px-3 text-sm text-muted">Página {{ products.number }} de {{ products.paginator.num_pages }}</span>
+      {% if products.has_next %}
+      <a class="rounded-full border border-brand-line px-4 py-2 text-sm hover:bg-brand-blush" href="?{{ query_string }}&pagina={{ products.next_page_number }}">Próxima</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="card-elegant mx-auto mt-12 max-w-2xl p-12 text-center" data-reveal>
+      <p class="font-script text-3xl text-brand-rose">Aguarde</p>
+      <p class="mt-3 leading-relaxed text-muted">
+        {% if query %}Nenhum produto encontrado para “{{ query }}”.{% else %}Ainda não há produtos cadastrados com esses filtros.{% endif %}
+      </p>
+      <a class="btn-outline mt-6" href="{% url 'catalog:product_list' %}">Ver todo o cardápio</a>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

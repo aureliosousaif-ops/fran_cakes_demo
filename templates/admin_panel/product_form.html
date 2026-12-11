@@ -1,0 +1,65 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="flex items-center gap-3">
+  <a class="text-sm text-brand-rose hover:underline" href="{% url 'admin_panel:product_list' %}">← Produtos</a>
+</div>
+<h1 class="mt-3 text-4xl">{{ title }}</h1>
+
+{% if suggested_price %}
+<div class="painel-card mt-5">
+  <p class="text-sm text-muted">Margem configurada: <strong class="text-brand-cocoa">{{ margin_percent }}%</strong></p>
+  <p class="mt-1 text-sm">Preço sugerido com base na ficha técnica:
+    <strong class="font-display text-2xl text-brand-cocoa">R$ {{ suggested_price|floatformat:2 }}</strong>
+  </p>
+  {% if manual_price_allowed %}
+  <p class="mt-2 text-xs text-muted">O preço manual está autorizado e não será sobrescrito automaticamente.</p>
+  {% else %}
+  <p class="mt-2 text-xs text-brand-accent">Preço manual desautorizado nas configurações: use o preço sugerido.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="painel-card mt-6 grid max-w-4xl gap-5">
+  {% csrf_token %}
+  {% for field in form %}
+  <div>
+    <label class="block text-sm font-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<p class="mt-1 text-xs text-muted">{{ field.help_text }}</p>{% endif %}
+    {% if field.errors %}<p class="mt-1 text-xs text-brand-accent">{{ field.errors }}</p>{% endif %}
+  </div>
+  {% endfor %}
+
+  <fieldset class="mt-4 rounded-2xl border border-brand-line p-5">
+    <legend class="px-2 font-display text-xl text-brand-cocoa">Fotografias do produto</legend>
+    <p class="mb-4 text-xs text-muted">A primeira imagem cadastrada com menor ordem aparece primeiro. Use "Imagem principal" acima para definir a capa do produto.</p>
+    {{ image_formset.management_form }}
+    {% if image_formset.non_form_errors %}
+      <p class="mb-3 text-xs text-brand-accent">{{ image_formset.non_form_errors }}</p>
+    {% endif %}
+    <div class="grid gap-4 sm:grid-cols-2">
+      {% for image_form in image_formset %}
+      <div class="rounded-xl border border-brand-line bg-white/60 p-4">
+        {% for hidden in image_form.hidden_fields %}{{ hidden }}{% endfor %}
+        {% for field in image_form.visible_fields %}
+        <div class="mt-2 first:mt-0">
+          <label class="block text-xs font-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<p class="mt-1 text-xs text-brand-accent">{{ field.errors }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </fieldset>
+
+  <div class="flex gap-3">
+    <button type="submit" class="btn-primary">Salvar produto</button>
+    <a class="btn-outline" href="{% url 'admin_panel:product_list' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

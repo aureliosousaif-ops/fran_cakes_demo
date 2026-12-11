@@ -1,0 +1,10 @@
+Olá, {{ order.customer_name }}
+
+O pagamento do pedido {{ order.number }} foi confirmado pelo nosso sistema.
+
+Valor: R$ {{ order.total|stringformat:"s" }}
+
+Seu pedido seguirá para produção conforme a data combinada.
+
+Com carinho,
+{{ brand.name }}

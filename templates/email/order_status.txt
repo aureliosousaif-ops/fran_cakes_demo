@@ -1,0 +1,10 @@
+Olá, {{ order.customer_name }}!
+
+Seu pedido {{ order.number }} agora está: {{ order.get_status_display }}.
+
+{% if order.desired_date %}Data desejada: {{ order.desired_date|date:"d/m/Y" }}
+{% endif %}Total: R$ {{ order.total }}
+
+Se precisar de algo, responda a esta mensagem ou fale com a Fran Menezes Doceria.
+
+{{ brand.name }}

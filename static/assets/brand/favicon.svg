@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- ATENÇÃO: ASSET PROVISÓRIO. Substituir pelo favicon original quando disponível. -->
+  <rect width="64" height="64" rx="16" fill="#F8E8E7"/>
+  <circle cx="32" cy="32" r="26" fill="#C88090"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#FFF9F5" stroke-opacity=".75" stroke-width="1"/>
+  <text x="32" y="39" text-anchor="middle" fill="#604038"
+        font-family="Georgia, 'Times New Roman', serif" font-size="22"
+        font-weight="500" letter-spacing="-2">FM</text>
+</svg>

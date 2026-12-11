@@ -1,0 +1,23 @@
+{% extends "accounts/base.html" %}
+{% load static %}
+{% block account_content %}
+<h1 class="text-4xl">Meus favoritos</h1>
+<div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {% for favorite in favorites %}
+  <article class="card-elegant overflow-hidden">
+    <a href="{{ favorite.product.get_absolute_url }}" class="photo-card block aspect-[4/3]">
+      {% if favorite.product.image %}<img src="{{ favorite.product.image.url }}" alt="{{ favorite.product.name }}" loading="lazy" decoding="async">
+      {% else %}<img src="{% static 'assets/placeholders/placeholder-cake-rose.svg' %}" alt="" class="opacity-80" loading="lazy" decoding="async">{% endif %}
+    </a>
+    <div class="p-4">
+      <h2 class="font-display text-xl">{{ favorite.product.name }}</h2>
+      <form method="post" action="{% url 'accounts:toggle_favorite' favorite.product.pk %}" class="mt-3">
+        {% csrf_token %}<button class="text-sm text-brand-rose hover:underline" type="submit">Remover dos favoritos</button>
+      </form>
+    </div>
+  </article>
+  {% empty %}
+  <p class="text-muted">Nenhum favorito ainda. <a class="text-brand-rose hover:underline" href="{% url 'catalog:product_list' %}">Explorar produtos</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

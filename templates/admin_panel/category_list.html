@@ -1,0 +1,36 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+
+{% block title %}Categorias{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div><p class="eyebrow">Catálogo</p><h1 class="mt-2 text-4xl">Categorias</h1></div>
+  <a class="btn-primary" href="{% url 'admin_panel:category_create' %}">+ Nova categoria</a>
+</div>
+
+<div class="painel-card mt-6 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr><th>Nome</th><th>Slug</th><th>Ordem</th><th>Ativa</th><th>Homepage</th><th></th></tr></thead>
+    <tbody>
+      {% for category in categories %}
+      <tr>
+        <td class="font-semibold">{{ category.name }}</td>
+        <td class="text-muted">{{ category.slug }}</td>
+        <td>{{ category.position }}</td>
+        <td>{% if category.is_active %}Sim{% else %}Não{% endif %}</td>
+        <td>{% if category.show_in_home %}Sim{% else %}Não{% endif %}</td>
+        <td class="whitespace-nowrap text-right">
+          <a class="text-brand-rose hover:underline" href="{% url 'admin_panel:category_update' category.pk %}">Editar</a>
+          <form class="mt-1" method="post" action="{% url 'admin_panel:category_delete' category.pk %}" onsubmit="return confirm('Excluir esta categoria?');">
+            {% csrf_token %}<button class="text-xs text-muted hover:text-brand-accent" type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="py-8 text-center text-muted">Nenhuma categoria cadastrada.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

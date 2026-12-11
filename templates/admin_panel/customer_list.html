@@ -1,0 +1,43 @@
+{% extends "admin_panel/base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}Clientes{% endblock %}
+
+{% block content %}
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div><p class="eyebrow">Relacionamento</p><h1 class="mt-2 text-4xl">Clientes</h1></div>
+  <a class="btn-primary" href="{% url 'admin_panel:customer_create' %}">+ Novo cliente</a>
+</div>
+
+<form method="get" class="mt-6 flex gap-2">
+  <input type="search" name="q" value="{{ query }}" placeholder="Nome ou e-mail..." aria-label="Buscar cliente"
+         class="w-full max-w-sm rounded-xl border border-brand-line bg-white px-4 py-2.5 text-sm">
+  <button class="btn-outline" type="submit">Buscar</button>
+</form>
+
+<div class="painel-card mt-6 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Pedidos</th><th>Total gasto</th><th></th></tr></thead>
+    <tbody>
+      {% for customer in customers %}
+      <tr>
+        <td class="font-semibold">{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.phone|default:"—" }}</td>
+        <td>{{ customer.total_orders }}</td>
+        <td>{{ customer.total_spent|brl }}</td>
+        <td class="whitespace-nowrap text-right">
+          <a class="text-brand-rose hover:underline" href="{% url 'admin_panel:customer_update' customer.pk %}">Editar</a>
+          <form class="mt-1" method="post" action="{% url 'admin_panel:customer_delete' customer.pk %}" onsubmit="return confirm('Excluir este cliente?');">
+            {% csrf_token %}<button class="text-xs text-muted hover:text-brand-accent" type="submit">Excluir</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="py-8 text-center text-muted">Nenhum cliente cadastrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Django
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+logs/*
+!logs/.gitkeep
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Ambiente (nunca versionar credenciais)
+.env
+.env.*
+!.env.example
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Nota: static/dist/app.css É versionado propositalmente,
+# para que o site funcione sem executar o build do Tailwind.
+
+# Backups e dados locais
+backups/
+logs/*
+!logs/.gitkeep
+
+# Bancos de dados locais
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Arquivos de log
+*.log

@@ -1,0 +1,24 @@
+{% extends "accounts/base.html" %}
+{% load fran_filters %}
+{% block account_content %}
+<h1 class="text-4xl">Meus pedidos</h1>
+<div class="card-elegant mt-7 overflow-x-auto">
+  <table class="painel-table">
+    <thead><tr><th>Pedido</th><th>Data</th><th>Itens</th><th>Status</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td class="font-semibold">#{{ order.number }}</td>
+        <td>{{ order.created_at|date:"d/m/Y" }}</td>
+        <td>{{ order.item_count }}</td>
+        <td>{{ order.get_status_display }}</td>
+        <td>{{ order.total|brl }}</td>
+        <td><a class="text-brand-rose hover:underline" href="{% url 'accounts:order_detail' order.token %}">Ver</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="py-8 text-center text-muted">Nenhum pedido encontrado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

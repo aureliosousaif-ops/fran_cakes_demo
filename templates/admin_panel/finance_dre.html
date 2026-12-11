@@ -1,0 +1,38 @@
+{% extends "admin_panel/base.html" %}
+{% load fran_filters %}
+{% block title %}Resultado estimado{% endblock %}
+{% block content %}
+<div><p class="eyebrow">Financeiro</p><h1 class="mt-2 text-4xl">Demonstração de resultado</h1></div>
+<p class="mt-3 max-w-3xl text-sm text-muted">Período: {{ report.label }}. Valores apurados somente de pedidos confirmados, pagamentos conciliados, entradas e despesas cadastradas.</p>
+
+<div class="painel-card mt-6 max-w-4xl p-7">
+  <h2 class="font-display text-2xl">Resultado estimado (não é lucro apurado)</h2>
+  <dl class="mt-6 divide-y divide-brand-line text-sm">
+    <div class="flex justify-between gap-4 py-3"><dt>Vendas confirmadas (competência)</dt><dd>{{ report.gross_sales|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt>Outras entradas</dt><dd>{{ report.other_income|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3 font-semibold"><dt>Receita bruta</dt><dd>{{ report.gross_revenue|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt>Custo de produção estimado</dt><dd>− {{ report.production_cost|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt>Despesas registradas</dt><dd>− {{ report.expenses|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3 text-lg font-display"><dt>Resultado estimado</dt><dd>{{ report.result|brl }}</dd></div>
+  </dl>
+  <p class="mt-5 text-xs text-muted">Impostos, encargos e despesas não registradas não estão inclusos. Não confundir com lucro.</p>
+</div>
+
+<div class="painel-card mt-6 max-w-4xl p-7">
+  <h2 class="font-display text-2xl">Lucro realizado (caixa apurado)</h2>
+  <dl class="mt-6 divide-y divide-brand-line text-sm">
+    <div class="flex justify-between gap-4 py-3"><dt>Recebido no período</dt><dd>{{ report.received|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt>Custo real consumido na produção</dt><dd>− {{ report.consumed_cost|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt>Despesas pagas no período</dt><dd>− {{ report.paid_expenses|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3"><dt>Estornos</dt><dd>− {{ report.refunds|brl }}</dd></div>
+    <div class="flex justify-between gap-4 py-3 text-lg font-display"><dt>Lucro realizado</dt><dd>{{ report.realized_profit|brl }}</dd></div>
+  </dl>
+  <p class="mt-5 text-xs text-muted">Apuração de caixa: usa o custo registrado nas movimentações de consumo, não o custo estimado das fichas técnicas.</p>
+</div>
+
+<div class="mt-6 grid gap-4 sm:grid-cols-3">
+  <div class="painel-card p-5"><p class="eyebrow">Recebido no período</p><p class="mt-2 font-display text-2xl">{{ report.received|brl }}</p></div>
+  <div class="painel-card p-5"><p class="eyebrow">Pagamentos conciliados</p><p class="mt-2 font-display text-2xl">{{ report.reconciled_payments }}</p></div>
+  <div class="painel-card p-5"><p class="eyebrow">Saldo estimado</p><p class="mt-2 font-display text-2xl">{{ report.balance|brl }}</p></div>
+</div>
+{% endblock %}

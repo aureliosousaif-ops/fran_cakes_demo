@@ -1,0 +1,13 @@
+{% extends "accounts/base.html" %}
+{% block account_content %}
+<h1 class="text-4xl">Avaliar {{ product.name }}</h1>
+{% if verified %}<p class="mt-2 text-sm text-brand-rose">✓ Compra verificada</p>{% endif %}
+<form method="post" enctype="multipart/form-data" class="card-elegant mt-7 grid max-w-2xl gap-4 p-6">
+  {% csrf_token %}
+  {% for field in form %}
+  <label class="grid gap-1 text-sm font-semibold" for="{{ field.id_for_label }}">{{ field.label }}{{ field }}</label>
+  {% if field.errors %}<p class="text-xs text-brand-accent">{{ field.errors }}</p>{% endif %}
+  {% endfor %}
+  <button class="btn-primary btn-press mt-2 justify-self-start" type="submit">Enviar avaliação</button>
+</form>
+{% endblock %}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- Pétala para partículas sutis da intro (não é a logo). -->
+  <path d="M20 2C30 10 36 18 34 26c-2 8-8 12-14 12S8 34 6 26C4 18 10 10 20 2Z" fill="#E8B6A7" fill-opacity=".85"/>
+  <path d="M20 6c4 10 6 18 0 28" stroke="#C88090" stroke-opacity=".5" stroke-width="1" fill="none"/>
+</svg>

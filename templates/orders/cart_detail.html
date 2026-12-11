@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+{% load fran_filters %}
+
+{% block title %}Carrinho — {{ brand.name }}{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+
+{% block content %}
+<div class="bg-paper pt-28">
+  <section class="container-fran section !pt-8">
+    <p class="eyebrow">Sua encomenda</p>
+    <h1 class="mt-3 text-5xl sm:text-6xl">Carrinho</h1>
+
+    {% if cart_items %}
+    <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_380px]">
+      <div class="space-y-4">
+        {% for item in cart_items %}
+        <article class="card-elegant flex gap-5 p-5" data-cart-item>
+          <div class="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-brand-blush">
+            {% if item.image %}
+            <img src="{{ item.image }}" alt="{{ item.name }}" class="h-full w-full object-cover" loading="lazy" decoding="async">
+            {% else %}
+            <img src="{% static 'assets/placeholders/placeholder-cake-rose.svg' %}" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async">
+            {% endif %}
+          </div>
+          <div class="flex flex-1 flex-wrap items-start justify-between gap-4">
+            <div class="max-w-md">
+              <h2 class="font-display text-xl"><a class="hover:text-brand-rose" href="{% url 'catalog:product_detail' item.slug %}">{{ item.name }}</a></h2>
+              {% if item.options_display %}<p class="mt-1 text-xs text-muted">{{ item.options_display }}</p>{% endif %}
+              {% if item.custom_text %}<p class="mt-1 text-xs italic text-brand-cocoa-soft">“{{ item.custom_text }}”</p>{% endif %}
+              {% if item.desired_date %}<p class="mt-1 text-xs text-muted">Data: {{ item.desired_date|date:"d/m/Y" }}</p>{% endif %}
+              {% if item.notes %}<p class="mt-1 text-xs text-muted">Obs.: {{ item.notes }}</p>{% endif %}
+              {% if item.requires_quote %}
+              <span class="mt-2 inline-block rounded-full bg-brand-blush px-3 py-1 text-[11px] font-semibold text-brand-cocoa">Requer orçamento</span>
+              {% endif %}
+              <p class="mt-2 text-sm text-brand-cocoa">{{ item.unit_price_decimal|brl }} / un.</p>
+            </div>
+            <div class="flex flex-col items-end gap-3">
+              <p class="font-display text-lg">{{ item.line_total|brl }}</p>
+              <a class="text-xs font-semibold text-brand-rose hover:underline"
+                 href="{% url 'catalog:product_detail' item.slug %}?editar={{ item.key }}">Editar personalização</a>
+              <form method="post" action="{% url 'orders:cart_update' %}" class="flex items-center gap-2" data-cart-inline-form>
+                {% csrf_token %}
+                <input type="hidden" name="key" value="{{ item.key }}">
+                <label class="sr-only" for="qty-{{ forloop.counter }}">Quantidade de {{ item.name }}</label>
+                <input id="qty-{{ forloop.counter }}" type="number" name="quantity" min="0" max="20" value="{{ item.quantity }}"
+                       class="w-16 rounded-lg border border-brand-line bg-brand-cream px-2 py-1 text-center text-sm">
+                <button type="submit" class="text-xs font-semibold text-brand-rose hover:underline">Atualizar</button>
+              </form>
+              <form method="post" action="{% url 'orders:cart_remove' %}" data-cart-inline-form>
+                {% csrf_token %}
+                <input type="hidden" name="key" value="{{ item.key }}">
+                <button type="submit" class="text-xs text-muted hover:text-brand-accent hover:underline">Remover</button>
+              </form>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <aside class="space-y-5 lg:sticky lg:top-28">
+        <div class="card-elegant p-7">
+          <h2 class="font-display text-2xl">Receber</h2>
+          <form method="post" action="{% url 'orders:cart_set_delivery' %}" class="mt-4 space-y-2" data-delivery-form>
+            {% csrf_token %}
+            {% if shipping.pickup_enabled %}
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-line p-3 text-sm has-[:checked]:border-brand-rose has-[:checked]:bg-brand-rose/10">
+              <input type="radio" name="delivery_mode" value="pickup" class="accent-brand-rose" {% if cart.delivery_mode == 'pickup' %}checked{% endif %}>
+              Retirada na doceria <span class="ml-auto text-xs text-muted">Grátis</span>
+            </label>
+            {% endif %}
+            {% if shipping.delivery_enabled %}
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-brand-line p-3 text-sm has-[:checked]:border-brand-rose has-[:checked]:bg-brand-rose/10">
+              <input type="radio" name="delivery_mode" value="delivery" class="accent-brand-rose" {% if cart.delivery_mode == 'delivery' %}checked{% endif %}>
+              Entrega
+              <span class="ml-auto text-xs text-muted">{% if shipping.delivery_fee > 0 %}{{ shipping.delivery_fee|brl }}{% else %}A combinar{% endif %}</span>
+            </label>
+            {% endif %}
+            <button type="submit" class="btn-ghost !min-h-0 !px-0 !py-1 text-xs">Atualizar entrega</button>
+          </form>
+          {% if shipping.pickup_instructions and cart.delivery_mode == 'pickup' %}
+          <p class="mt-3 text-xs text-muted">{{ shipping.pickup_instructions }}</p>
+          {% endif %}
+          {% if shipping.delivery_instructions and cart.delivery_mode == 'delivery' %}
+          <p class="mt-3 text-xs text-muted">{{ shipping.delivery_instructions }}</p>
+          {% endif %}
+        </div>
+
+        <div class="card-elegant p-7">
+          <h2 class="font-display text-2xl">Cupom</h2>
+          {% if cart.coupon %}
+          <p class="mt-3 flex items-center justify-between rounded-xl bg-brand-blush px-4 py-3 text-sm">
+            <span class="font-semibold text-brand-cocoa">{{ cart.coupon.code }}</span>
+            <form method="post" action="{% url 'orders:cart_clear_coupon' %}" data-cart-inline-form>
+              {% csrf_token %}
+              <button type="submit" class="text-xs text-brand-rose hover:underline">Remover</button>
+            </form>
+          </p>
+          {% else %}
+          <form method="post" action="{% url 'orders:cart_apply_coupon' %}" class="mt-4 flex gap-2" data-coupon-form>
+            {% csrf_token %}
+            <input type="text" name="code" placeholder="Código do cupom" aria-label="Código do cupom"
+                   class="min-w-0 flex-1 rounded-xl border border-brand-line bg-brand-cream px-3 py-2 text-sm uppercase focus:border-brand-rose focus:outline-none">
+            <button type="submit" class="btn-outline !min-h-0 !px-4 !py-2 text-xs">Aplicar</button>
+          </form>
+          {% endif %}
+        </div>
+
+        <div class="card-elegant p-7">
+          <h2 class="font-display text-2xl">Resumo</h2>
+          <dl class="mt-6 space-y-3 text-sm">
+            <div class="flex justify-between"><dt class="text-muted">Subtotal</dt><dd>{{ cart.subtotal|brl }}</dd></div>
+            {% if cart.discount > 0 %}
+            <div class="flex justify-between text-brand-rose"><dt>Desconto</dt><dd>− {{ cart.discount|brl }}</dd></div>
+            {% endif %}
+            <div class="flex justify-between"><dt class="text-muted">Entrega</dt><dd>{% if cart.delivery_fee > 0 %}{{ cart.delivery_fee|brl }}{% else %}Inclusa{% endif %}</dd></div>
+          </dl>
+          <div class="mt-6 flex justify-between border-t border-brand-line pt-5">
+            <span class="font-display text-xl">Total</span>
+            <span class="font-display text-2xl text-brand-cocoa" data-cart-total>{{ cart.total|brl }}</span>
+          </div>
+          <a class="btn-primary mt-6 w-full justify-center" href="{% url 'orders:checkout' %}">Finalizar encomenda</a>
+          <a class="btn-ghost mt-2 w-full justify-center" href="{% url 'catalog:product_list' %}">Continuar comprando</a>
+        </div>
+      </aside>
+    </div>
+    {% else %}
+    <div class="card-elegant mx-auto mt-10 max-w-2xl p-12 text-center">
+      <p class="font-script text-3xl text-brand-rose">Seu carrinho está vazio</p>
+      <p class="mt-3 leading-relaxed text-muted">Que tal escolher um doce para alegrar o dia?</p>
+      <a class="btn-primary mt-7" href="{% url 'catalog:product_list' %}">Ver cardápio</a>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

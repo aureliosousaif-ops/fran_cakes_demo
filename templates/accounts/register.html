@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Criar conta — {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="flex min-h-[70vh] items-center justify-center bg-brand-blush/40 px-5 py-16">
+  <div class="card-elegant w-full max-w-xl p-8">
+    <p class="eyebrow text-center">Área do cliente</p>
+    <h1 class="mt-2 text-center text-4xl">Crie sua conta</h1>
+    <p class="mt-3 text-center text-sm text-muted">Acompanhe pedidos, salve favoritos e gerencie seus dados.</p>
+    <form method="post" class="mt-7 grid gap-4">
+      {% csrf_token %}
+      {% for field in form %}
+      <label class="grid gap-1 text-sm font-semibold" for="{{ field.id_for_label }}">
+        {{ field.label }}{% if field.field.required %} *{% endif %}
+        {{ field }}
+      </label>
+      {% if field.errors %}<p class="text-xs text-brand-accent">{{ field.errors }}</p>{% endif %}
+      {% endfor %}
+      <button class="btn-primary btn-press mt-2 w-full justify-center" type="submit">Criar conta</button>
+    </form>
+    <p class="mt-5 text-center text-sm text-muted">Já tem conta? <a class="text-brand-rose hover:underline" href="{% url 'accounts:login' %}">Entrar</a></p>
+  </div>
+</div>
+{% endblock %}

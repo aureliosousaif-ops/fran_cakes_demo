@@ -1,0 +1,63 @@
+{% load static %}
+<footer class="relative mt-10 overflow-hidden border-t border-brand-line/70 bg-brand-cocoa text-brand-cream">
+  <img src="{% static 'assets/patterns/floral-spray.svg' %}" alt=""
+       class="pointer-events-none absolute -right-10 -top-10 w-64 opacity-20" aria-hidden="true">
+  <div class="container-fran relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <img src="{% static 'assets/brand/logo-mono-oficial.webp' %}" alt="" class="h-16 w-16" width="64" height="64">
+      <p class="mt-4 font-display text-2xl">{{ brand.name }}</p>
+      <p class="mt-2 max-w-xs text-sm text-brand-cream/70">{{ brand.description|default:brand.slogan }}</p>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-brand-cream">Navegação</h2>
+      <ul class="mt-4 space-y-2 text-sm text-brand-cream/70">
+        <li><a class="footer-link" href="{% url 'website:home' %}">Início</a></li>
+        <li><a class="footer-link" href="{% url 'catalog:product_list' %}">Cardápio</a></li>
+        <li><a class="footer-link" href="{% url 'catalog:product_list' %}?categoria=bolos-personalizados">Bolos personalizados</a></li>
+        <li><a class="footer-link" href="/#sobre">Sobre nós</a></li>
+        <li><a class="footer-link" href="/#galeria">Galeria</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-brand-cream">Contato</h2>
+      <ul class="mt-4 space-y-2 text-sm text-brand-cream/70">
+        {% if brand.whatsapp_link %}
+        <li><a class="footer-link" href="{{ brand.whatsapp_link }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        {% endif %}
+        {% if brand.instagram_url %}
+        <li><a class="footer-link" href="{{ brand.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        {% endif %}
+        {% if brand.facebook_url %}
+        <li><a class="footer-link" href="{{ brand.facebook_url }}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        {% endif %}
+        {% if brand.phone %}<li>{{ brand.phone }}</li>{% endif %}
+        {% if brand.email %}
+        <li><a class="footer-link" href="mailto:{{ brand.email }}">{{ brand.email }}</a></li>
+        {% endif %}
+        {% if brand.address %}<li>{{ brand.address }}</li>{% endif %}
+        {% if brand.opening_hours %}<li>{{ brand.opening_hours }}</li>{% endif %}
+        {% if not brand.whatsapp_link and not brand.email and not brand.address %}
+        <li>Informações de contato em breve.</li>
+        {% endif %}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-display text-lg text-brand-cream">Institucional</h2>
+      <ul class="mt-4 space-y-2 text-sm text-brand-cream/70">
+        <li><a class="footer-link" href="{% url 'website:privacy' %}">Política de privacidade</a></li>
+        <li><a class="footer-link" href="{% url 'website:terms' %}">Termos de uso</a></li>
+        <li><a class="footer-link" href="{% url 'website:intro_repeat' %}">Ver introdução novamente</a></li>
+        {% if brand.google_maps_url %}
+        <li><a class="footer-link" href="{{ brand.google_maps_url }}" target="_blank" rel="noopener noreferrer">Como chegar</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-brand-cream/10 py-5 text-center text-xs text-brand-cream/50">
+    <p>&copy; {% now "Y" %} {{ brand.name }}. Todos os direitos reservados.</p>
+  </div>
+</footer>
