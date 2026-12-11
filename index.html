@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FranCakes Demo — Protótipo</title>
+  <meta name="description" content="Protótipo visual da FranCakes (demo).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/dist/app.css">
+</head>
+<body class="bg-paper text-brand-cocoa font-body antialiased">
+  <header class="site-header fixed inset-x-0 top-0 z-50 border-b border-brand-line bg-white/85 backdrop-blur">
+    <div class="container-fran flex items-center justify-between py-4">
+      <a href="/" class="font-display text-2xl text-brand-cocoa">FranCakes <span class="text-brand-rose">Demo</span></a>
+      <nav class="hidden items-center gap-8 text-sm md:flex">
+        <a class="nav-link" href="#cardapio">Cardápio</a>
+        <a class="nav-link" href="#sobre">Sobre</a>
+        <a class="nav-link" href="#contato">Contato</a>
+      </nav>
+      <span class="badge-soft">Protótipo visual (sem backend)</span>
+    </div>
+  </header>
+
+  <main class="pt-28">
+    <section class="container-fran section" id="inicio">
+      <div class="grid items-center gap-12 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">Doceria artesanal</p>
+          <h1 class="mt-4 text-6xl sm:text-7xl">Bolos e doces<br><em class="font-script text-brand-rose">que contam histórias</em></h1>
+          <p class="mt-6 max-w-lg text-lg leading-relaxed text-muted">Protótipo visual da loja FranCakes. Esta versão demonstra o layout e a experiência; pedidos e painel estão disponíveis na versão completa (Django).</p>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a class="btn-primary" href="#cardapio">Ver cardápio (demo)</a>
+            <a class="btn-outline" href="#sobre">Conhecer</a>
+          </div>
+        </div>
+        <div class="card-elegant overflow-hidden p-2">
+          <img src="/static/assets/placeholders/placeholder-cake-rose.svg" alt="Bolo ilustrativo" class="w-full rounded-2xl">
+        </div>
+      </div>
+    </section>
+
+    <section class="section bg-brand-blush/40" id="cardapio">
+      <div class="container-fran">
+        <p class="eyebrow text-center">Cardápio (demonstração)</p>
+        <h2 class="mt-3 text-center text-5xl">Nossas delícias</h2>
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="card-elegant overflow-hidden">
+            <img src="/static/assets/placeholders/placeholder-cake-rose.svg" alt="Bolo de Chocolate" class="aspect-[4/3] w-full object-cover bg-brand-blush">
+            <div class="p-6">
+              <h3 class="font-display text-2xl">Bolo de Chocolate</h3>
+              <p class="mt-2 text-sm text-muted">Personalizável (formato, recheio, cobertura).</p>
+              <p class="mt-4 font-display text-xl text-brand-cocoa">A partir de R$ 85,00</p>
+            </div>
+          </article>
+          <article class="card-elegant overflow-hidden">
+            <img src="/static/assets/placeholders/placeholder-cake-cocoa.svg" alt="Torta de Limão" class="aspect-[4/3] w-full object-cover bg-brand-blush">
+            <div class="p-6">
+              <h3 class="font-display text-2xl">Torta de Limão</h3>
+              <p class="mt-2 text-sm text-muted">Clássica com merengue.</p>
+              <p class="mt-4 font-display text-xl text-brand-cocoa">R$ 95,00</p>
+            </div>
+          </article>
+          <article class="card-elegant overflow-hidden">
+            <img src="/static/assets/placeholders/placeholder-doces.svg" alt="Doces" class="aspect-[4/3] w-full object-cover bg-brand-blush">
+            <div class="p-6">
+              <h3 class="font-display text-2xl">Brigadeiros Gourmet</h3>
+              <p class="mt-2 text-sm text-muted">Caixa com 12 unidades.</p>
+              <p class="mt-4 font-display text-xl text-brand-cocoa">R$ 45,00</p>
+            </div>
+          </article>
+        </div>
+        <p class="mt-10 text-center text-sm text-muted">Esta é uma versão visual estática (sem carrinho/pedidos reais). A versão completa roda com Django.</p>
+      </div>
+    </section>
+
+    <section class="container-fran section" id="sobre">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Sobre o demo</p>
+        <h2 class="mt-3 text-5xl">Protótipo FranCakes</h2>
+        <p class="mt-6 leading-relaxed text-muted">Este site estático demonstra o visual e a identidade da loja. Para testar fluxos completos (carrinho, checkout, painel admin, personalizador), execute o projeto Django localmente conforme o repositório.</p>
+      </div>
+    </section>
+
+    <section class="section bg-brand-cocoa text-brand-cream" id="contato">
+      <div class="container-fran text-center">
+        <p class="eyebrow !text-brand-blush">Contato</p>
+        <h2 class="mt-3 text-5xl">Vamos conversar?</h2>
+        <p class="mx-auto mt-6 max-w-xl text-brand-blush">Demonstração visual — entre em contato pelos canais oficiais da doceria.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-brand-line py-10 text-center text-sm text-muted">
+    <div class="container-fran">
+      <p>© FranCakes Demo — Protótipo visual (sem backend).</p>
+    </div>
+  </footer>
+</body>
+</html>
